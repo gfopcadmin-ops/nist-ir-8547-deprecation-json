@@ -12,7 +12,9 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node scripts/build.mjs --check"
+    "check": "node scripts/build.mjs --check",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/build.mjs --check && node scripts/validate.mjs"
   },
   "engines": {
     "node": ">=18"
