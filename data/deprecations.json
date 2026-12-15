@@ -1,0 +1,146 @@
+{
+  "name": "NIST IR 8547 public-key algorithm deprecation timeline",
+  "description": "Deprecation and disallowance dates for quantum-vulnerable public-key algorithms, plus their post-quantum replacements.",
+  "source": "NIST IR 8547 (final, October 27, 2026)",
+  "source_url": "https://csrc.nist.gov/pubs/ir/8547/final",
+  "updated": "2026-12-05",
+  "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "publisher": {
+    "name": "PQC Migration",
+    "url": "https://pqcmigration.online/"
+  },
+  "canonical_url": "https://pqcmigration.online/data/deprecations.json",
+  "key_facts": [
+    "Every quantum-vulnerable public-key algorithm is deprecated after 2030 and disallowed after 2035.",
+    "This covers RSA, ECDSA, EdDSA, DH and MQV at every approved security strength of 112 bits and higher.",
+    "Deprecated means usable at the data owner's risk; disallowed means no longer approved for protecting data.",
+    "Replacements: ML-KEM (FIPS 203) for key establishment, ML-DSA (FIPS 204) and SLH-DSA (FIPS 205) for signatures.",
+    "Symmetric algorithms (AES, SHA-2, SHA-3, Ascon) do not need replacement.",
+    "ML-KEM-768 is the recommended default parameter set."
+  ],
+  "tables": [
+    {
+      "group": "Table",
+      "columns": [
+        "Algorithm family",
+        "Parameter strength",
+        "Examples",
+        "Status"
+      ],
+      "rows": [
+        {
+          "Algorithm family": "ECDSA",
+          "Parameter strength": "112-bit",
+          "Examples": "P-224",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Algorithm family": "ECDSA",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "P-256, P-384, P-521",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Algorithm family": "EdDSA",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "Ed25519, Ed448",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Algorithm family": "RSA",
+          "Parameter strength": "112-bit",
+          "Examples": "RSA-2048",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Algorithm family": "RSA",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "RSA-3072, RSA-4096",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        }
+      ]
+    },
+    {
+      "group": "Table",
+      "columns": [
+        "Scheme",
+        "Parameter strength",
+        "Examples",
+        "Status"
+      ],
+      "rows": [
+        {
+          "Scheme": "Finite-field DH & MQV",
+          "Parameter strength": "112-bit",
+          "Examples": "DH-2048",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Scheme": "Finite-field DH & MQV",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "DH-3072+",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Scheme": "Elliptic-curve DH & MQV",
+          "Parameter strength": "112-bit",
+          "Examples": "ECDH P-224",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Scheme": "Elliptic-curve DH & MQV",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "ECDH P-256, P-384",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Scheme": "RSA key establishment",
+          "Parameter strength": "112-bit",
+          "Examples": "RSA-2048",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        },
+        {
+          "Scheme": "RSA key establishment",
+          "Parameter strength": "≥ 128-bit",
+          "Examples": "RSA-3072+",
+          "Status": "Deprecated 2030 Disallowed 2035"
+        }
+      ]
+    },
+    {
+      "group": "Table",
+      "columns": [
+        "Category",
+        "Examples",
+        "Status"
+      ],
+      "rows": [
+        {
+          "Category": "Symmetric encryption",
+          "Examples": "AES-128/192/256",
+          "Status": "No replacement needed"
+        },
+        {
+          "Category": "Hash functions",
+          "Examples": "SHA-2, SHA-3",
+          "Status": "No replacement needed"
+        },
+        {
+          "Category": "AEAD / XOF",
+          "Examples": "Ascon",
+          "Status": "No replacement needed"
+        },
+        {
+          "Category": "112-bit symmetric standards",
+          "Examples": "(legacy)",
+          "Status": "Disallowed 2030"
+        },
+        {
+          "Category": "SHA-1 in FIPS modules",
+          "Examples": "SHA-1",
+          "Status": "Already disallowed"
+        }
+      ]
+    }
+  ]
+}
