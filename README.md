@@ -1,5 +1,11 @@
 # NIST IR 8547 deprecation dates, as JSON
 
+[![validate](https://github.com/gfopcadmin-ops/nist-ir-8547-deprecation-json/actions/workflows/validate.yml/badge.svg)](https://github.com/gfopcadmin-ops/nist-ir-8547-deprecation-json/actions/workflows/validate.yml)
+[![rows](https://img.shields.io/badge/rows-16-0e7490)](data/deprecations.flat.json)
+[![license](https://img.shields.io/badge/license-CC0--1.0-0e7490)](LICENSE)
+
+> Used by the [pqcmigration.online](https://pqcmigration.online/) checker.
+
 A machine-readable copy of the retirement schedule in **NIST IR 8547** (final, 27 October 2026) — the report that ends the approved life of RSA, ECDSA, EdDSA, DH and ECDH.
 
 Maintained next to the interactive checker at [pqcmigration.online](https://pqcmigration.online/). If a vendor tells you "RSA-2048 is fine until further notice", this file is the part where the date is written down.
@@ -22,6 +28,8 @@ Maintained next to the interactive checker at [pqcmigration.online](https://pqcm
 | `schema/deprecations.schema.json` | JSON Schema (2020-12) for the flat file |
 | `types/index.d.ts` | TypeScript types for the same records |
 | `scripts/build.mjs` | Regenerates the flat file. `node scripts/build.mjs --check` exits non-zero when it is stale |
+| `scripts/validate.mjs` | Field-level checks: ids, enums, dates against status, record count against the source |
+| `.github/workflows/validate.yml` | Runs both scripts on every push to `main` — no dependencies, no build step |
 
 The flat file is derived, never hand-edited. If a status string in the source does not match a known pattern, the build fails rather than guessing.
 
