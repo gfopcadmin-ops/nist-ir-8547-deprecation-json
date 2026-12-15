@@ -1,0 +1,20 @@
+{
+  "name": "nist-ir-8547-deprecation-json",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Deprecation and disallowance dates for quantum-vulnerable algorithms, transcribed from NIST IR 8547 (final, 2026).",
+  "keywords": ["nist", "ir-8547", "post-quantum", "pqc", "deprecation", "dataset"],
+  "license": "CC0-1.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/gfopcadmin-ops/nist-ir-8547-deprecation-json.git"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
