@@ -1,0 +1,232 @@
+[
+  {
+    "id": "aead-ascon",
+    "category": "aead",
+    "family": "AEAD / XOF",
+    "strength": null,
+    "strengthBitsMinimum": null,
+    "examples": [
+      "Ascon"
+    ],
+    "status": "not-affected",
+    "notAffected": true,
+    "deprecatedAfter": null,
+    "disallowedAfter": null
+  },
+  {
+    "id": "hash-sha-1",
+    "category": "hash",
+    "family": "SHA-1 in FIPS modules",
+    "strength": null,
+    "strengthBitsMinimum": null,
+    "examples": [
+      "SHA-1"
+    ],
+    "status": "already-disallowed",
+    "notAffected": false,
+    "deprecatedAfter": null,
+    "disallowedAfter": null
+  },
+  {
+    "id": "hash-sha-2-sha-3",
+    "category": "hash",
+    "family": "Hash functions",
+    "strength": null,
+    "strengthBitsMinimum": null,
+    "examples": [
+      "SHA-2",
+      "SHA-3"
+    ],
+    "status": "not-affected",
+    "notAffected": true,
+    "deprecatedAfter": null,
+    "disallowedAfter": null
+  },
+  {
+    "id": "symmetric-aes-128-192-256",
+    "category": "symmetric",
+    "family": "Symmetric encryption",
+    "strength": null,
+    "strengthBitsMinimum": null,
+    "examples": [
+      "AES-128/192/256"
+    ],
+    "status": "not-affected",
+    "notAffected": true,
+    "deprecatedAfter": null,
+    "disallowedAfter": null
+  },
+  {
+    "id": "symmetric-legacy",
+    "category": "symmetric",
+    "family": "112-bit symmetric standards",
+    "strength": null,
+    "strengthBitsMinimum": null,
+    "examples": [
+      "(legacy)"
+    ],
+    "status": "disallowed",
+    "notAffected": false,
+    "deprecatedAfter": null,
+    "disallowedAfter": 2030
+  },
+  {
+    "id": "key-establishment-elliptic-curve-dh-and-mqv-112-bit",
+    "category": "key-establishment",
+    "family": "Elliptic-curve DH & MQV",
+    "strength": "112-bit",
+    "strengthBitsMinimum": 112,
+    "examples": [
+      "ECDH P-224"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "key-establishment-elliptic-curve-dh-and-mqv-128-bit",
+    "category": "key-establishment",
+    "family": "Elliptic-curve DH & MQV",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "ECDH P-256",
+      "P-384"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "key-establishment-finite-field-dh-and-mqv-112-bit",
+    "category": "key-establishment",
+    "family": "Finite-field DH & MQV",
+    "strength": "112-bit",
+    "strengthBitsMinimum": 112,
+    "examples": [
+      "DH-2048"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "key-establishment-finite-field-dh-and-mqv-128-bit",
+    "category": "key-establishment",
+    "family": "Finite-field DH & MQV",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "DH-3072+"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "key-establishment-rsa-key-establishment-112-bit",
+    "category": "key-establishment",
+    "family": "RSA key establishment",
+    "strength": "112-bit",
+    "strengthBitsMinimum": 112,
+    "examples": [
+      "RSA-2048"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "key-establishment-rsa-key-establishment-128-bit",
+    "category": "key-establishment",
+    "family": "RSA key establishment",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "RSA-3072+"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "signature-ecdsa-112-bit",
+    "category": "signature",
+    "family": "ECDSA",
+    "strength": "112-bit",
+    "strengthBitsMinimum": 112,
+    "examples": [
+      "P-224"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "signature-ecdsa-128-bit",
+    "category": "signature",
+    "family": "ECDSA",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "P-256",
+      "P-384",
+      "P-521"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "signature-eddsa-128-bit",
+    "category": "signature",
+    "family": "EdDSA",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "Ed25519",
+      "Ed448"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "signature-rsa-112-bit",
+    "category": "signature",
+    "family": "RSA",
+    "strength": "112-bit",
+    "strengthBitsMinimum": 112,
+    "examples": [
+      "RSA-2048"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  },
+  {
+    "id": "signature-rsa-128-bit",
+    "category": "signature",
+    "family": "RSA",
+    "strength": "≥ 128-bit",
+    "strengthBitsMinimum": 128,
+    "examples": [
+      "RSA-3072",
+      "RSA-4096"
+    ],
+    "status": "deprecated",
+    "notAffected": false,
+    "deprecatedAfter": 2030,
+    "disallowedAfter": 2035
+  }
+]
