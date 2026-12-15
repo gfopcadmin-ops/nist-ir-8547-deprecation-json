@@ -1,0 +1,84 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pqcmigration.online/schema/deprecations.schema.json",
+  "title": "NIST IR 8547 deprecation records",
+  "description": "One record per algorithm row in the IR 8547 deprecation table.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "object",
+    "required": [
+      "id",
+      "category",
+      "family",
+      "strength",
+      "strengthBitsMinimum",
+      "examples",
+      "status",
+      "notAffected",
+      "deprecatedAfter",
+      "disallowedAfter"
+    ],
+    "additionalProperties": false,
+    "properties": {
+      "id": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+      },
+      "category": {
+        "enum": ["signature", "key-establishment", "symmetric", "hash", "aead"]
+      },
+      "family": {
+        "type": "string",
+        "minLength": 1
+      },
+      "strength": {
+        "type": ["string", "null"]
+      },
+      "strengthBitsMinimum": {
+        "type": ["integer", "null"],
+        "minimum": 1
+      },
+      "examples": {
+        "type": "array",
+        "items": { "type": "string", "minLength": 1 }
+      },
+      "status": {
+        "enum": ["deprecated", "disallowed", "already-disallowed", "not-affected"]
+      },
+      "notAffected": { "type": "boolean" },
+      "deprecatedAfter": {
+        "type": ["integer", "null"],
+        "minimum": 2026,
+        "maximum": 2100
+      },
+      "disallowedAfter": {
+        "type": ["integer", "null"],
+        "minimum": 2026,
+        "maximum": 2100
+      }
+    },
+    "allOf": [
+      {
+        "if": { "properties": { "status": { "const": "deprecated" } } },
+        "then": {
+          "required": ["deprecatedAfter", "disallowedAfter"],
+          "properties": {
+            "deprecatedAfter": { "type": "integer" },
+            "disallowedAfter": { "type": "integer" }
+          }
+        }
+      },
+      {
+        "if": { "properties": { "status": { "const": "not-affected" } } },
+        "then": {
+          "properties": {
+            "notAffected": { "const": true },
+            "deprecatedAfter": { "type": "null" },
+            "disallowedAfter": { "type": "null" }
+          }
+        }
+      }
+    ]
+  }
+}
